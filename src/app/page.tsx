@@ -93,7 +93,7 @@ const structuredData = {
 
 export default function Home() {
 	return (
-		<div className="punk-page">
+		<>
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{
@@ -101,50 +101,33 @@ export default function Home() {
 				}}
 			/>
 
-			<div className="blue-slash" aria-hidden="true" />
-
+			<ThemeToggle />
 			<div className="punk-shell">
 				<main>
-					<ThemeToggle />
-
 					<header className="punk-hero">
-						<div className="mark-column">
-							<TkMark />
-						</div>
-
-						<div className="name-block">
-							<h1>
-								<span>Tom</span>
-								{" "}
-								<span>Korený</span>
-							</h1>
+						<TkMark />
+						<h1>
+							<span>Tom</span>{" "}
+							<span>Korený</span>
+						</h1>
+						<div className="hero-copy">
 							<p className="role-line">{profile.subtitle}</p>
-							<p className="hero-copy">{profile.intro}</p>
+							<p>{profile.intro}</p>
 						</div>
 					</header>
 
-					<section
-						className="primary-section"
-						aria-labelledby="main-destinations"
-					>
-						<h2 id="main-destinations" className="sr-only">
-							Main destinations
-						</h2>
-						<div className="primary-links-grid">
-							{profile.primaryLinks.map((link) => (
-								<LinkCard
-									key={link.label}
-									className={`primary-${link.id}`}
-									description={link.description}
-									href={link.href}
-									label={link.label}
-									variant="primary"
-								/>
-							))}
-						</div>
-					</section>
-
-					<div className="torn-rule" aria-hidden="true" />
+					<nav className="primary-links-grid" aria-label="Main destinations">
+						{profile.primaryLinks.map((link) => (
+							<LinkCard
+								key={link.label}
+								className={`primary-${link.id}`}
+								description={link.description}
+								href={link.href}
+								label={link.label}
+								variant="primary"
+							/>
+						))}
+					</nav>
 
 					<section className="wire-section" aria-labelledby="on-the-wire">
 						<h2 id="on-the-wire">On the wire</h2>
@@ -199,6 +182,6 @@ export default function Home() {
 					</InternalLink>
 				</footer>
 			</div>
-		</div>
+		</>
 	);
 }
