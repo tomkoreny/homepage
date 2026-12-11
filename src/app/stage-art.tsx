@@ -1,4 +1,4 @@
-import { TK_MARK_PATHS, TK_MARK_VIEWBOX } from "../tk-mark";
+import { TK_MARK_PATHS, TK_MARK_VIEWBOX } from "./tk-mark";
 
 function Sky() {
 	return (
@@ -142,6 +142,13 @@ function RallySign() {
 	);
 }
 
+const lamps = [
+	{ x: 25, y: 115, lens: "headlamp" },
+	{ x: 52, y: 122, lens: "spot" },
+	{ x: 83, y: 123, lens: "spot" },
+	{ x: 113, y: 119, lens: "headlamp" },
+];
+
 function RallyCar() {
 	return (
 		<g transform="translate(893 553) scale(1.07)">
@@ -155,6 +162,8 @@ function RallyCar() {
 					<circle r="8" fill="#fff4d3" />
 					<circle r="4" fill="#0a1f2c" />
 				</g>
+				<path id="stage-beam" d="M-11 0h22l-373 222h-294Z" />
+				<path id="stage-headlamp" fill="var(--lamp)" d="M-14-7 14-6 15 7-15 6Z" />
 				<g id="stage-spot">
 					<circle r="14" fill="#071e2a" />
 					<circle r="11" fill="var(--lamp)" />
@@ -162,7 +171,6 @@ function RallyCar() {
 				</g>
 			</defs>
 			<path fill="#091f2f" d="M-87 185 70 145l272-56 41 22-187 69z" />
-			<path className="stage-night" fill="#ffdb75" opacity=".45" d="m26 111 82 7-320 177-367 34z" />
 			<g fill="#0a1f2c">
 				<path d="M9 123 338 65l3 40-166 64-138-6-22-11Z" />
 				<ellipse cx="45" cy="141" rx="26" ry="30" />
@@ -186,15 +194,22 @@ function RallyCar() {
 			<path fill="none" stroke="#983d20" strokeWidth="1.5" d="M255 66l-1 55-45 10m-29-53 2 23" />
 			<g transform="translate(230 103) skewY(-11) scale(.83 1)">
 				<circle r="24" fill="#fff4d3" />
-				<path fill="#0a2531" d="M-11-13h24v6L0 15h-9L5-6h-16Z" />
+				{/* Race number 52, drawn as part of the livery. */}
+				<path fill="#0a2531" d="M-17-12h15v5h-10v4h7l3 3v9l-3 3h-13V7h10V2h-9ZM2-12h12l4 4v7L8 6v1h10v5H2V3l10-7v-3H2Z" />
 			</g>
 			<path fill="#0a2531" d="m8 101 123 5 4 30-129-7zm-5 30 135 7-1 15-130-8zm4 17 132 8-1 7-128-7zm323-78 11-4 2 13-12 5zm2 22 15-4v12l-12 3z" />
 			<path fill="#61838a" d="m11 104 117 5-3 3-114-5zm40 10 40 1v4l-40-2zm-4 7 47 2v3l-48-2zm-31 17 85 5-38 1z" />
 			<path fill="#ffcd3c" d="m9 124 17 1v4l-17-1zm105 5 16 1v5l-16-1z" />
 			<path fill="#f7351d" d="m333 72 8-3 1 8-9 3z" />
-			<path fill="var(--lamp)" d="m12 108 27 1 1 13-29-1zm86 4 29 1 2 14-32-2z" />
-			<use href="#stage-spot" x="52" y="122" />
-			<use href="#stage-spot" x="83" y="123" />
+			{/* Project over the bumper, then paint each lens at its beam origin. */}
+			<g className="stage-night" fill="#ffdb75" opacity=".45">
+				{lamps.map(({ x, y }) => (
+					<use key={x} href="#stage-beam" x={x} y={y} />
+				))}
+			</g>
+			{lamps.map(({ x, y, lens }) => (
+				<use key={x} href={`#stage-${lens}`} x={x} y={y} />
+			))}
 		</g>
 	);
 }

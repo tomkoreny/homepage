@@ -1,3 +1,27 @@
+.stage {
+  --accent: #096459;
+  background: #f7f5e4;
+  color: #073f40;
+}
+
+.dark .stage {
+  --accent: #ff9a61;
+  background: #061827;
+  color: #fff4d3;
+}
+
+.stage .study-directory h2 {
+  font: 400 clamp(1.7rem, 3vw, 2.8rem)/1 var(--font-heading), sans-serif;
+  transform: skewX(-10deg);
+}
+
+@media (min-width: 64rem) {
+  .stage .study-directory {
+    grid-template-columns: 1.3fr 1fr;
+    column-gap: 5vw;
+  }
+}
+
 .stage-poster {
   --sky: #cbede2;
   --type: #073f40;
@@ -116,12 +140,13 @@
   line-height: 1.25;
 }
 
-.stage-poster a > * {
+.stage-poster a > :not(.sr-only) {
   transform: skewX(10deg);
 }
 
 .stage-poster a svg {
-  width: 0.9em;
+  width: 1.05em;
+  flex: none;
 }
 
 .stage-poster a:is(:hover, :focus-visible) {
