@@ -17,8 +17,8 @@
 
 @media (min-width: 64rem) {
   .stage .study-directory {
-    grid-template-columns: 1.3fr 1fr;
-    column-gap: 5vw;
+    grid-template-columns: 1fr 1.1fr;
+    column-gap: min(4vw, 4rem);
   }
 }
 

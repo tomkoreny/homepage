@@ -32,7 +32,14 @@ function Directory() {
 			</section>
 			<section className="study-tools" aria-labelledby="toolbox">
 				<h2 id="toolbox">Tools of the trade</h2>
-				<ul>{profile.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+				<div className="study-groups">
+					{profile.toolGroups.map(({ title, tools }) => (
+						<div className="study-group" key={title}>
+							<h3>{title}</h3>
+							<ul>{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+						</div>
+					))}
+				</div>
 			</section>
 		</div>
 	);

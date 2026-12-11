@@ -29,12 +29,11 @@
 }
 
 .study-groups { display: grid; gap: 0.8rem; }
-.study-group { display: grid; grid-template-columns: 9rem 1fr; align-items: baseline; }
+.study-group { display: grid; grid-template-columns: 8rem 1fr; align-items: baseline; }
 .study-group h3 { font-weight: 700; }
 .study-group > div { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
 .study-group a { font-size: 1.125rem; }
-.study-tools ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; }
-.study-tools li { font-size: 1rem; }
+.study-tools ul { display: flex; flex-wrap: wrap; gap: 0.2rem 0.85rem; }
 .study-footer {
   display: flex;
   flex-wrap: wrap;

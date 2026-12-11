@@ -79,18 +79,9 @@ test("renders the homepage, metadata, links, and analytics under CSP", async ({
 		mainEntityOfPage: { "@id": "https://www.tomkoreny.com/#website" },
 	});
 	expect(person.sameAs).toContain("https://github.com/tomkoreny");
-	await expect(
-		page.getByText(
-			"AI wrangler. Infrastructure keeper. Car, animal, and camera enthusiast.",
-			{ exact: true },
-		),
-	).toBeVisible();
-	await expect(
-		page.getByText(
-			"I write code, automate everything, and keep infrastructure alive. The hobby backlog is less manageable. Come along for the ride.",
-			{ exact: true },
-		),
-	).toBeVisible();
+	const { identity } = await (await page.request.get("/about.json")).json();
+	await expect(page.getByText(identity.subtitle, { exact: true })).toBeVisible();
+	await expect(page.getByText(identity.intro, { exact: true })).toBeVisible();
 	await expect(
 		page.locator('a[href="https://git.tomkoreny.com/tomkoreny"]'),
 	).toContainText("Source code, served from home.");

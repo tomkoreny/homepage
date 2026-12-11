@@ -10,16 +10,28 @@ export type ProfileLinkGroup = {
 	links: readonly ProfileLink[];
 };
 
-const subtitle =
-	"AI wrangler. Infrastructure keeper. Car, animal, and camera enthusiast.";
-const pitch = "I write code, automate everything, and keep infrastructure alive.";
+const subtitle = "Developer. Infrastructure tinkerer. Petrolhead.";
+const pitch =
+	"I write code, automate everything I can, and spend the remaining time on cars, animals, and photography.";
+
+const toolGroups = [
+	{ title: "Languages", tools: ["TypeScript", "Python", "Go", "Ruby", "Nix"] },
+	{ title: "Interfaces", tools: ["React", "Next.js", "Vue", "Angular", "LVGL"] },
+	{ title: "Backend", tools: ["Node.js", "NestJS", "Fastify", "FastAPI", "PostgreSQL"] },
+	{
+		title: "Infrastructure",
+		tools: ["Linux", "NixOS", "Proxmox", "Docker", "Kubernetes", "Terraform", "Tailscale", "Traefik"],
+	},
+	{ title: "Delivery", tools: ["Git", "CI/CD", "ArgoCD"] },
+	{ title: "Monitoring", tools: ["Grafana", "Prometheus", "Loki"] },
+];
 
 export const profile = {
 	canonicalUrl: "https://www.tomkoreny.com",
 	name: "Tom Korený",
 	legalName: "Tomáš Korený",
 	subtitle,
-	intro: `${pitch} The hobby backlog is less manageable. Come along for the ride.`,
+	intro: `${pitch} Occasionally, I sleep.`,
 	// Search and social snippet. Keep it under 160 characters.
 	description: `${subtitle} ${pitch}`,
 	primaryLinks: [
@@ -83,37 +95,8 @@ export const profile = {
 			],
 		},
 	] satisfies readonly ProfileLinkGroup[],
-	tools: [
-		"TypeScript",
-		"Python",
-		"Go",
-		"Ruby",
-		"Nix",
-		"React",
-		"Next.js",
-		"Vue",
-		"Angular",
-		"Node.js",
-		"NestJS",
-		"Fastify",
-		"FastAPI",
-		"LVGL",
-		"Docker",
-		"Kubernetes",
-		"Proxmox",
-		"NixOS",
-		"Terraform",
-		"PostgreSQL",
-		"Grafana",
-		"Prometheus",
-		"Loki",
-		"Tailscale",
-		"Traefik",
-		"Git",
-		"CI/CD",
-		"ArgoCD",
-		"Linux",
-	],
+	toolGroups,
+	tools: toolGroups.flatMap(({ tools }) => tools),
 	business: {
 		ico: "09729852",
 		dic: "CZ9910135730",
@@ -169,7 +152,9 @@ export function renderProfileText({ ansi = false } = {}) {
 	lines.push(
 		"",
 		section("TOOLS OF THE TRADE"),
-		`  ${profile.tools.join(" / ")}`,
+		...profile.toolGroups.map(({ title, tools }) =>
+			`  ${title.padEnd(14)} ${tools.join(" / ")}`,
+		),
 		"",
 		section("BUSINESS"),
 		`  IČO ${profile.business.ico}  ·  DIČ ${profile.business.dic}`,
