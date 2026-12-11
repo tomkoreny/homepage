@@ -78,11 +78,13 @@ export default function RootLayout({
 			<body className="antialiased">
 				<script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
 				{children}
-				<Script
-					src="https://analytics.tomkoreny.com/api/script.js"
-					data-site-id="f9e239b8f99b"
-					strategy="afterInteractive"
-				/>
+				{process.env.HOMEPAGE_LAB !== "1" && (
+					<Script
+						src="https://analytics.tomkoreny.com/api/script.js"
+						data-site-id="f9e239b8f99b"
+						strategy="afterInteractive"
+					/>
+				)}
 			</body>
 		</html>
 	);

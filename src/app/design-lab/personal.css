@@ -1,0 +1,126 @@
+.study-d {
+  --page: #fafbfd;
+  --signal: #ff5a1f;
+  --measure: 42rem;
+  --accent: #284cbc;
+  color: #1b283f;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.dark .study-d {
+  --page: #151a22;
+  --accent: #a7c7ff;
+  color: #ebeff6;
+}
+.study.study-d { background: var(--page); }
+.letter {
+  width: min(88%, var(--measure));
+  margin-inline: auto;
+  padding-top: clamp(2.4rem, 7vh, 5rem);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.letter .tk-mark { width: 3.75rem; }
+.letter-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.6em 0 0.6em;
+}
+.letter-name h1 {
+  font-size: clamp(2.2rem, 9.5vw, 4.9rem);
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+.letter-name svg { width: 23%; color: var(--accent); }
+.letter p + p { margin-top: 1em; }
+.letter a, .study-d .study-group a, .study-d .study-footer a {
+  color: var(--accent);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.16em;
+}
+.study-d a:hover { text-decoration-thickness: 3px; }
+.study-d .study-directory {
+  margin-top: 3.75rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.study-d .study-directory h2 { font-size: 1.7rem; font-weight: 400; }
+.study-d .study-directory h3, .study-d .study-footer { font-family: var(--font-body), sans-serif; }
+.study-d .study-tools li { font-size: 1.15rem; }
+
+.study-g {
+  --page: #eef0ff;
+  --accent: #5744af;
+  --prompt: #00745c;
+  --measure: 57rem;
+  color: #24213b;
+  font-family: var(--font-mono);
+}
+.dark .study-g {
+  --page: #191931;
+  --accent: #cfb7ff;
+  --prompt: #94f4d0;
+  color: #f0efff;
+}
+.study.study-g { background: var(--page); }
+.shell-intro { width: min(88%, var(--measure)); margin-inline: auto; padding-top: 5rem; }
+.shell-command, .shell-command > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.2rem;
+}
+.shell-command {
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid currentColor;
+  font-size: clamp(0.875rem, 1.5vw, 1rem);
+}
+.shell-command code { font-weight: 700; user-select: all; }
+.shell-command code::before { content: "$ "; color: var(--prompt); }
+.shell-command :is(button, a), .study-g .study-group a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+.shell-command :is(button, a):hover, .study-g .study-group a:hover { color: var(--prompt); }
+.shell-command button:focus-visible { outline: 2px solid; outline-offset: 3px; }
+.shell-profile {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding-block: 3.5rem;
+}
+.shell-profile h1 { font-size: clamp(2.2rem, 5vw, 4.2rem); letter-spacing: -0.08em; line-height: 1; font-weight: 700; }
+.shell-profile p { margin-top: 1.25rem; max-width: 46ch; text-wrap: pretty; }
+.shell-profile h1 + p { color: var(--prompt); font-weight: 700; text-wrap: balance; }
+.shell-profile > svg { width: 100%; }
+.dark .shell-profile > svg { filter: drop-shadow(0 1px 0 #ada1c1) drop-shadow(0 -1px 0 #ada1c1); }
+.study-g .study-destinations { display: grid; gap: 0.25rem; }
+.study-g .study-destinations a {
+  display: grid;
+  grid-template-columns: 10ch 1fr;
+  padding-block: 0.55rem;
+  align-items: baseline;
+}
+.study-g .study-destinations strong { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.study-g .study-destinations a:hover { background: var(--accent); color: var(--page); }
+.study-g .study-destinations a:hover strong { color: inherit; }
+.study-g .study-directory { padding-block: 3rem; }
+.study-g .study-directory h2 { color: var(--prompt); font-size: 1.15rem; letter-spacing: normal; }
+.study-g .study-directory h2::before { content: "[ "; }
+.study-g .study-directory h2::after { content: " ]"; }
+.study-g .study-group a { font-size: 1rem; }
+.study-g .study-tools ul { gap: 0.4rem 1.5rem; }
+.study-g .study-footer { border-top-style: dashed; }
+
+@media (max-width: 44rem) {
+  .shell-profile { grid-template-columns: 1fr; gap: 1.3rem; padding-block: 1.75rem; }
+  .shell-profile > svg { grid-row: 1; width: min(12rem, 60%); }
+  .shell-profile p { margin-top: 1rem; }
+  .study-g .study-destinations a { grid-template-columns: 7ch 1fr; font-size: 0.875rem; }
+}

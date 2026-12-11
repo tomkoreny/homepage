@@ -1,0 +1,188 @@
+.stage-poster {
+  --sky: #cbede2;
+  --type: #073f40;
+  --overprint: #fa692e;
+  --cloud: #fff9da;
+  --peak: #79bfb3;
+  --rock: #419a92;
+  --snow: #fff6cf;
+  --ridge: #238276;
+  --meadow: #97ca89;
+  --grass: #4eaa7a;
+  --spruce: #096459;
+  --pine: #053f40;
+  --shade: #072e35;
+  --road: #385365;
+  --rubber: #2a4356;
+  --verge: #f5ce85;
+  --paint: #fff4d2;
+  --lamp: #fff2bd;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 55vw;
+  padding: 6.5vw 0 20.5vw 7vw;
+  background: var(--sky);
+  color: var(--type);
+}
+
+.dark .stage-poster {
+  --sky: #102b41;
+  --type: #fff4d3;
+  --overprint: #e26035;
+  --cloud: #28435c;
+  --peak: #42637a;
+  --rock: #2c4c67;
+  --snow: #9dc9ce;
+  --ridge: #1d4058;
+  --meadow: #477673;
+  --grass: #225b5c;
+  --spruce: #133a46;
+  --pine: #0a2837;
+  --shade: #061827;
+  --road: #273951;
+  --rubber: #1a2e47;
+  --verge: #778f8c;
+  --paint: #bccbc1;
+  --lamp: #ffffec;
+}
+
+.stage-poster .stage-art {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.stage-poster .stage-night,
+.dark .stage-poster .stage-day {
+  display: none;
+}
+
+.dark .stage-poster .stage-night {
+  display: inline;
+}
+
+.stage-poster h1 {
+  margin-left: -0.035em;
+  font-family: var(--font-heading), "Arial Black", sans-serif;
+  font-size: 8.6vw;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-shadow: 0.026em 0.026em var(--sky), 0.052em 0.052em var(--overprint);
+  white-space: nowrap;
+  transform: skewX(-10deg) scaleX(0.79);
+  transform-origin: left center;
+}
+
+.stage-poster p {
+  width: 37vw;
+  font-size: clamp(1rem, 1.32vw, 1.5rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.stage-poster .stage-subtitle {
+  margin-block: max(1.25rem, 1.85vw) 0.54em;
+  font-size: max(1.2rem, 1.84vw);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.stage-poster nav {
+  display: flex;
+  gap: 3px;
+  width: fit-content;
+  margin: max(1.2rem, 2vw) 0 0 0.26em;
+  font-size: clamp(1.125rem, 1.56vw, 1.8rem);
+  font-weight: 700;
+  transform: skewX(-10deg);
+}
+
+.stage-poster a {
+  display: flex;
+  gap: 0.65em;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.58em 1.15em;
+  background: var(--type);
+  color: var(--sky);
+  line-height: 1.25;
+}
+
+.stage-poster a > * {
+  transform: skewX(10deg);
+}
+
+.stage-poster a svg {
+  width: 0.9em;
+}
+
+.stage-poster a:is(:hover, :focus-visible) {
+  background: #ff803e;
+  color: #072e35;
+}
+
+.stage-poster a:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--type);
+  outline-offset: 3px;
+}
+
+@media (max-width: 56rem) {
+  .stage-poster a {
+    gap: 0.44em;
+    padding-inline: 0.7em;
+  }
+}
+
+/* Keep the sign and the car in frame as the poster switches to portrait. */
+@media (max-width: 46rem) {
+  .stage-poster {
+    padding: 4.75rem 6vw 79vw;
+  }
+
+  .stage-poster .stage-art {
+    left: -48%;
+    width: 150%;
+  }
+
+  .stage-poster h1 {
+    font-size: 14.5vw;
+  }
+
+  .stage-poster p {
+    width: 100%;
+  }
+
+  .stage-poster .stage-subtitle {
+    font-size: clamp(1.15rem, 4vw, 1.45rem);
+  }
+}
+
+@media (max-width: 32rem) {
+  .stage-poster {
+    padding-block: 1.75rem 98vw;
+  }
+
+  .stage-poster .stage-art {
+    left: -78%;
+    width: 181%;
+  }
+
+  .stage-poster h1 {
+    width: 115%;
+    font-size: 19vw;
+    white-space: normal;
+  }
+
+  .stage-poster a {
+    padding-inline: min(4.3vw, 1.15em);
+  }
+}

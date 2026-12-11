@@ -1,0 +1,336 @@
+.rack {
+  --bench: #cbd4d4;
+  --enamel: #e4e5df;
+  --print: #202524;
+  --secondary: #414847;
+  --edge: #8d918b;
+  --shine: #fffefa;
+  --cap: #f7f7f0;
+  --cap-side: #b6b8b2;
+  --focus-ring: #163fbc;
+  background: var(--bench);
+  color: var(--print);
+  font-family: var(--font-body), Helvetica, sans-serif;
+  padding: clamp(4.5rem, 9svh, 7rem) 0 clamp(3rem, 7svh, 6rem);
+}
+
+.rack:where(.dark *) {
+  --bench: #191d1f;
+  --enamel: #363b3e;
+  --print: #f6f7ee;
+  --secondary: #d3d8d5;
+  --edge: #17191a;
+  --shine: #656a6c;
+  --cap: #505657;
+  --cap-side: #24292c;
+  --focus-ring: #ffda60;
+}
+
+.rack .rack-unit {
+  --pitch: max(1cqi, 3.65px);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  --width: min(86%, 68rem, max(55rem, 128svh));
+  width: var(--width);
+  /* Reserve the 104 units of cable below the chassis, including at the minimum pitch. */
+  margin: 0 auto max(38px, 0.104 * var(--width));
+  display: grid;
+  gap: 2px;
+  background: #101313;
+  border-radius: 0.6rem;
+  box-shadow:
+    0 2px 0 #434644,
+    0 6px 0 -1px #232725,
+    0 9px 7px -2px #14171585,
+    0 22px 26px -9px #11171461,
+    0 48px 56px -23px #171d192e;
+}
+
+.rack .rack-plate {
+  position: relative;
+  border-radius: max(0.7cqi, 4px);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.075' filter='url(%23grain)' d='M0 0h140v140H0z'/%3E%3C/svg%3E"),
+    linear-gradient(#fff1, transparent 40%, #0000000c), var(--enamel);
+  box-shadow:
+    inset 0 2px 1px var(--shine),
+    inset 0 -2px 1px var(--edge),
+    inset 1px 0 1px var(--shine),
+    inset -1px 0 1px var(--edge);
+}
+
+.rack .rack-mounts {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.rack .rack-mounts span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 5.7cqi;
+  padding-block: 1.8cqi;
+  border-radius: max(0.7cqi, 4px);
+  background: linear-gradient(90deg, #0000000b, #00000014);
+  box-shadow: 1px 0 0 var(--edge), 2px 0 0 var(--shine);
+}
+
+.rack .rack-mounts span:last-child {
+  box-shadow: -1px 0 0 var(--shine), -2px 0 0 var(--edge);
+}
+
+.rack .rack-mounts span::before,
+.rack .rack-mounts span::after {
+  content: "";
+  width: 2.3cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    linear-gradient(#141715, #252724) center / 56% 13% no-repeat,
+    linear-gradient(#141715, #252724) center / 13% 56% no-repeat,
+    radial-gradient(circle, transparent 50%, #08090973 54%, transparent 58%),
+    conic-gradient(#80827d, #d6d7cd, #666864, #e1e2d7, #797d7a, #eef1ed, #80827d);
+  box-shadow: 0 0 0 0.13cqi #181a19, 0 0.22cqi 0.25cqi #10121296;
+  transform: rotate(23deg);
+}
+
+.rack .rack-mounts span::after,
+.rack .rack-mounts span:last-child::before {
+  transform: rotate(-12deg);
+}
+
+.rack .rack-mounts span:last-child::after {
+  transform: rotate(39deg);
+}
+
+.rack .rack-profile {
+  padding: 4.2cqi 9.5cqi 3.8cqi;
+}
+
+.rack .rack-signature {
+  display: flex;
+  align-items: center;
+  gap: 2.3cqi;
+}
+
+.rack .tk-mark {
+  width: 10cqi;
+  grid-row: auto;
+  transform: none;
+}
+
+.rack .tk-mark-ink {
+  color: #ee491f;
+}
+
+.rack .tk-mark-underprint {
+  color: var(--shine);
+  transform: translateY(1px);
+}
+
+.rack h1 {
+  margin: 0;
+  font-size: 9.3cqi;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.075em;
+  text-shadow: 0 1px var(--shine);
+}
+
+.rack .rack-grille {
+  width: 17cqi;
+  height: 6cqi;
+  margin-left: auto;
+  background:
+    radial-gradient(circle, #181b1a 26%, transparent 32%) 0 0 / 1cqi 1cqi,
+    radial-gradient(circle, var(--shine) 28%, transparent 35%) 0 0.11cqi / 1cqi 1cqi;
+}
+
+.rack .rack-copy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4cqi;
+  margin-top: 3cqi;
+  align-items: center;
+  text-wrap: balance;
+}
+
+.rack .rack-copy p:first-child {
+  font-size: max(1.125rem, 2.23cqi);
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.rack .rack-copy p:last-child {
+  font-size: max(1rem, 1.68cqi);
+  color: var(--secondary);
+  line-height: 1.36;
+  letter-spacing: -0.012em;
+}
+
+.rack .rack-cv { --cord: #286dff; }
+.rack .rack-git { --cord: #ffc01b; }
+.rack .rack-email { --cord: #ff5021; }
+
+.rack .rack-keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  padding: max(1rem, 3cqi) 9.5cqi calc(9 * var(--pitch));
+}
+
+.rack .rack-keys a {
+  --travel: max(3px, 0.48cqi);
+  width: 20cqi;
+  min-height: max(3rem, 7.1cqi);
+  display: grid;
+  padding: max(3px, 0.48cqi);
+  background: #141615;
+  border-radius: max(7px, 1cqi);
+  box-shadow: inset 0 2px 4px #000, 0 -1px 1px #151914a8, 0 2px 0 var(--shine);
+  color: inherit;
+  text-decoration: none;
+}
+
+.rack .rack-keycap {
+  display: flex;
+  align-items: center;
+  gap: 1.1cqi;
+  padding-inline: 1.65cqi;
+  margin-bottom: var(--travel);
+  border-radius: max(4px, 0.6cqi);
+  background: linear-gradient(#fff1, #0000000a), var(--cap);
+  box-shadow:
+    inset 0 1px 1px #ffffff90,
+    inset 0 -1px 1px #0002,
+    0 var(--travel) 0 var(--cap-side),
+    0 calc(var(--travel) + 1px) 2px #000;
+  font-size: max(1rem, 2.75cqi);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.rack .rack-keycap::before {
+  content: "";
+  width: 0.65cqi;
+  height: 0.86em;
+  background: var(--cord);
+  border-radius: 0.16cqi;
+  box-shadow: inset 0 1px 2px #0004, 0 1px 1px #fff4;
+}
+
+.rack .rack-keycap svg {
+  width: 0.8em;
+  margin-left: auto;
+}
+
+.rack .rack-keys a:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.rack .rack-keys a:is(:hover, :focus-visible) .rack-keycap {
+  filter: brightness(1.1);
+  translate: 0 -1px;
+}
+
+.rack .rack-keys a:active .rack-keycap {
+  translate: 0 var(--travel);
+  box-shadow: inset 0 2px 3px #0003;
+}
+
+.rack .rack-return {
+  height: calc(8.6 * var(--pitch));
+}
+
+.rack .rack-return .rack-mounts span {
+  justify-content: center;
+}
+
+.rack .rack-return .rack-mounts span::after {
+  display: none;
+}
+
+.rack .rack-art {
+  position: absolute;
+  bottom: calc(-10.4 * var(--pitch));
+  width: 100%;
+  height: calc(28 * var(--pitch));
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rack .rack-lead {
+  color: var(--cord);
+  filter: drop-shadow(0 3px 2px #07090766) drop-shadow(3px 12px 6px #10151057);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rack .rack-keycap {
+    transition: translate 90ms ease-out, filter 90ms ease-out;
+  }
+}
+
+@media (max-width: 52rem) {
+  .rack .rack-unit {
+    --width: 92%;
+  }
+
+  .rack .rack-copy {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    margin-top: max(1.25rem, 4cqi);
+    text-wrap: pretty;
+  }
+
+  .rack .rack-copy p:first-child {
+    font-size: clamp(1.125rem, 4cqi, 1.5rem);
+  }
+
+  .rack .rack-profile {
+    padding-block: max(1.6rem, 6cqi);
+  }
+
+  .rack .rack-keys a {
+    width: 23cqi;
+  }
+
+  .rack .rack-keycap {
+    font-size: max(1rem, 3.6cqi);
+  }
+}
+
+@media (max-width: 36rem) {
+  .rack .rack-grille,
+  .rack .rack-keycap::before {
+    display: none;
+  }
+
+  .rack h1 {
+    font-size: 12.4cqi;
+  }
+
+  .rack .tk-mark {
+    width: 13cqi;
+  }
+
+  .rack .rack-keys a {
+    width: 24cqi;
+  }
+
+  .rack .rack-keycap {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .rack .rack-keycap svg {
+    margin-left: 0;
+  }
+}
