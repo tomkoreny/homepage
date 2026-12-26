@@ -13,6 +13,20 @@ const keyHalf = stagger.flatMap((y, column) =>
 );
 
 const signs: Record<ProjectId, { tilt: number; field: string; art: ReactNode }> = {
+	// After the yellow clock boards that announce a time control.
+	rally: {
+		tilt: 3,
+		field: "#ffb949",
+		art: (
+			<>
+				<circle cy="-1" r="37" />
+				<circle cy="-1" r="30" fill={cream} />
+				<path fill={orange} d="M0-1V-27A26 26 0 0 1 22.500-14z" />
+				<path stroke="#052f33" strokeWidth="5" d="M0-28v7M0 19v7M-27-1h7M20-1h7" />
+				<path fill="none" stroke="#052f33" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" d="M0-18V-1l15-9" />
+			</>
+		),
+	},
 	karts: {
 		tilt: -4,
 		field: orange,
@@ -29,21 +43,6 @@ const signs: Record<ProjectId, { tilt: number; field: string; art: ReactNode }> 
 				<circle cx="35" cy="17" r="14" />
 				<circle cx="-36" cy="19" r="4" fill={cream} />
 				<circle cx="35" cy="17" r="5" fill={cream} />
-			</>
-		),
-	},
-	auction: {
-		tilt: 3,
-		field: "#ffb949",
-		art: (
-			<>
-				<path fill={cream} d="m-50-31 46-7 10 66-46 7z" />
-				<path d="m-42-21 20-3 1 4-20 3zm2 12 31-5 1 4-32 5zm2 11 31-5v4l-30 5zm1 11 20-3 1 4-20 3z" />
-				<g transform="rotate(38 26 -4)">
-					<path d="M22 2h8v42h-8z" />
-					<path d="M3-19h46V3H3z" />
-					<path fill={orange} d="M10-19h5V3h-5zm27 0h5V3h-5z" />
-				</g>
 			</>
 		),
 	},

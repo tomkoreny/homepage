@@ -26,7 +26,7 @@ const toolGroups = [
 	{ title: "Monitoring", tools: ["Grafana", "Prometheus", "Loki"] },
 ];
 
-export type ProjectId = "karts" | "auction" | "bridge" | "desktops" | "keyboard" | "homepage";
+export type ProjectId = "rally" | "karts" | "bridge" | "desktops" | "keyboard" | "homepage";
 
 export type Project = {
 	id: ProjectId;
@@ -38,42 +38,38 @@ export type Project = {
 
 const projects = [
 	{
-		id: "karts",
-		title: "A go-kart track",
+		id: "rally",
+		title: "Rally computer",
 		description:
-			"I’ve been the in-house developer at Korený-racing since 2016. I built the system that manages the track, and an app that turns attendance into wages.",
+			"Reads GPS and magnets on the wheel, shows how far off the target time you are.",
 	},
 	{
-		id: "auction",
-		title: "The Steve Jobs CV auction",
-		description:
-			"Steve Jobs’ job application went up for auction online. I led frontend development for the site that ran the auction.",
+		id: "karts",
+		title: "Go-kart track software",
+		description: "For Korený-racing since 2016. Track management and wages.",
 	},
 	{
 		id: "bridge",
-		title: "Teams, but in Matrix",
-		description:
-			"A two-way bridge. Microsoft Teams chats show up in Matrix, and replies go back.",
+		title: "Teams bridge for Matrix",
+		description: "So I don’t have to open Teams.",
 		href: "https://git.tomkoreny.com/tomkoreny/teams-matrix-bridge",
 	},
 	{
 		id: "desktops",
-		title: "One config, two desktops",
-		description:
-			"My NixOS machine and my Mac share one flake, so shortcuts, timers, and task lists match on both.",
+		title: "NixOS and macOS config",
+		description: "Same flake on my PC and my MacBook.",
 		href: "https://github.com/tomkoreny/home",
 	},
 	{
 		id: "keyboard",
-		title: "A keyboard with a game mode",
-		description:
-			"The top-right key switches my split keyboard from typing to gaming. A tiny screen shows which layout is on.",
+		title: "Keyboard layout",
+		description: "Miryoku on a Corne, plus a layer for games.",
 		href: "https://github.com/tomkoreny/qmk_userspace",
 	},
 	{
 		id: "homepage",
-		title: "This page, minus the browser",
-		description: "Ask for it from a terminal and it answers in plain text.",
+		title: "This website",
+		description: "Also works in a terminal.",
 		href: "https://github.com/tomkoreny/homepage",
 		// The bare domain redirects from HTTP, so curl needs -L.
 		command: "curl -L tomkoreny.com",
