@@ -1,5 +1,6 @@
 import { profile } from "../profile";
 import { ProfilePage } from "./profile-page";
+import { Projects } from "./projects";
 import { StageArt } from "./stage-art";
 import "./stage.css";
 
@@ -67,6 +68,7 @@ export function Stage() {
 				</div>
 				<StageArt />
 			</header>
+			<Projects />
 		</ProfilePage>
 	);
 }

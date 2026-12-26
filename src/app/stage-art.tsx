@@ -1,14 +1,15 @@
+import { SignPlate } from "./sign-plate";
 import { TK_MARK_PATHS, TK_MARK_VIEWBOX } from "./tk-mark";
 
 function Sky() {
 	return (
 		<>
-			<g className="stage-day">
+			<g className="stage-sun">
 				<circle cx="1185" cy="195" r="153" fill="#ffb949" />
 				<path fill="#ff9141" d="M1033 214h304a153 153 0 0 1-304 0" />
 				<path fill="#ffb949" d="M1030 218h310v8h-310zm6 16h298v4h-298z" />
 			</g>
-			<g className="stage-night">
+			<g className="stage-moon">
 				<circle cx="1185" cy="169" r="106" fill="#fff4d3" />
 				<path fill="#f1dfb6" d="M1153 68a106 106 0 1 0 138 106 102 102 0 0 1-138-106" />
 				<g fill="#f1dfb6">
@@ -16,21 +17,21 @@ function Sky() {
 					<circle cx="1170" cy="111" r="5" />
 					<circle cx="1215" cy="195" r="17" />
 				</g>
-				<g fill="#fff4d3">
-					<defs>
-						<path id="stage-star" d="M0-11 2-2 9 0 2 2 0 11-2 2-9 0-2-2Z" />
-					</defs>
-					<use href="#stage-star" x="987" y="69" />
-					<use href="#stage-star" x="1376" y="125" />
-					<use href="#stage-star" transform="translate(812 293) scale(.65)" />
-					<path d="M732 61h5v5h-5zM845 27h3v3h-3zM1061 115h4v4h-4zM1295 46h4v4h-4zM966 203h5v5h-5zM1383 40h3v3h-3zM1426 161h5v5h-5zM1023 243h3v3h-3zM928 271h3v3h-3zM1466 73h4v4h-4zM780 343h3v3h-3z" />
-				</g>
+			</g>
+			<g className="stage-stars" fill="#fff4d3">
+				<defs>
+					<path id="stage-star" d="M0-11 2-2 9 0 2 2 0 11-2 2-9 0-2-2Z" />
+				</defs>
+				<use href="#stage-star" x="987" y="69" />
+				<use href="#stage-star" x="1376" y="125" />
+				<use href="#stage-star" transform="translate(812 293) scale(.65)" />
+				<path d="M732 61h5v5h-5zM845 27h3v3h-3zM1061 115h4v4h-4zM1295 46h4v4h-4zM966 203h5v5h-5zM1383 40h3v3h-3zM1426 161h5v5h-5zM1023 243h3v3h-3zM928 271h3v3h-3zM1466 73h4v4h-4zM780 343h3v3h-3z" />
 			</g>
 			<g fill="var(--cloud)">
 				<path d="M886 152l74-9q13-19 46-13 25-33 69-22 17 4 33 22l49 5-30 6 46 3zm46 10 126-6-21 6zM1248 198l71-7q13-16 32-12 37-41 80-8l84 6-37 13-84 6z" />
 				<path d="M720 396l80-9 23-11 29-1q19-22 45-14l26 16 107 7-51 9zm108-44 97-10 146 5-109 5z" />
 			</g>
-			<path className="stage-day" fill="var(--pine)" d="M972 213q19-3 31 6 7-14 29-15-17 6-26 24-11-11-34-15m66-31q12-1 20 5 5-8 17-9-10 4-16 15-6-8-21-11m-100 63q12-3 20 3 6-9 20-10-12 5-19 16-8-7-21-9" />
+			<path className="stage-birds" fill="var(--pine)" d="M972 213q19-3 31 6 7-14 29-15-17 6-26 24-11-11-34-15m66-31q12-1 20 5 5-8 17-9-10 4-16 15-6-8-21-11m-100 63q12-3 20 3 6-9 20-10-12 5-19 16-8-7-21-9" />
 		</>
 	);
 }
@@ -130,13 +131,12 @@ function RallySign() {
 		<g transform="translate(801 617)">
 			<path fill="var(--shade)" d="M-9 1h22l-159 47-64 4zM-8 4v-72H8V1z" />
 			<path fill="var(--verge)" d="M-7 3v-71h6V2Z" />
-			<g transform="rotate(-8 0 -99)">
-				<rect x="-73" y="-155" width="146" height="107" rx="8" fill="#052f33" />
-				<rect x="-68" y="-151" width="136" height="97" rx="4" fill="#fff3c9" />
-				<path fill="#ff6226" d="M-62-145h124v85H-62z" />
-				<svg x="-54" y="-139" width="108" height="73" viewBox={TK_MARK_VIEWBOX} fill="#052f33">
-					{TK_MARK_PATHS.map((path) => <path key={path} d={path} />)}
-				</svg>
+			<g transform="rotate(-8 0 -99) translate(0 -102)">
+				<SignPlate field="#ff6226">
+					<svg x="-54" y="-37" width="108" height="73" viewBox={TK_MARK_VIEWBOX}>
+						{TK_MARK_PATHS.map((path) => <path key={path} d={path} />)}
+					</svg>
+				</SignPlate>
 			</g>
 		</g>
 	);
@@ -149,19 +149,25 @@ const lamps = [
 	{ x: 113, y: 119, lens: "headlamp" },
 ];
 
-function RallyCar() {
+// Drawn in place rather than through <use>, where WebKit skips CSS animation.
+function Wheel({ transform }: { transform: string }) {
 	return (
-		<g transform="translate(893 553) scale(1.07)">
+		<g transform={transform}>
+			<circle r="32" fill="#0a1f2c" />
+			<circle r="24" fill="#c3d6c6" />
+			<circle r="21" fill="#fcf3d9" />
+			<circle r="18" fill="#254556" />
+			<path className="stage-spokes" stroke="#fff4d3" strokeWidth="6" d="M0-20v40M-20 0h40M-14-14l28 28M-14 14l28-28" />
+			<circle r="8" fill="#fff4d3" />
+			<circle r="4" fill="#0a1f2c" />
+		</g>
+	);
+}
+
+function CarBody() {
+	return (
+		<g className="stage-body">
 			<defs>
-				<g id="stage-wheel">
-					<circle r="32" fill="#0a1f2c" />
-					<circle r="24" fill="#c3d6c6" />
-					<circle r="21" fill="#fcf3d9" />
-					<circle r="18" fill="#254556" />
-					<path stroke="#fff4d3" strokeWidth="6" d="M0-20v40M-20 0h40M-14-14l28 28M-14 14l28-28" />
-					<circle r="8" fill="#fff4d3" />
-					<circle r="4" fill="#0a1f2c" />
-				</g>
 				<path id="stage-beam" d="M-11 0h22l-373 222h-294Z" />
 				<path id="stage-headlamp" fill="var(--lamp)" d="M-14-7 14-6 15 7-15 6Z" />
 				<g id="stage-spot">
@@ -170,16 +176,7 @@ function RallyCar() {
 					<path fill="#f8b437" d="M-10-2a10 10 0 0 0 18 7q-10 6-18-7" />
 				</g>
 			</defs>
-			<path fill="#091f2f" d="M-87 185 70 145l272-56 41 22-187 69z" />
-			<g fill="#0a1f2c">
-				<path d="M9 123 338 65l3 40-166 64-138-6-22-11Z" />
-				<ellipse cx="45" cy="141" rx="26" ry="30" />
-				<ellipse cx="160" cy="145" rx="29" ry="32" />
-				<ellipse cx="293" cy="117" rx="24" ry="28" />
-				<path d="m220 26 39-41h3l-36 43zm52-8 40-8 8 7-27 11z" />
-			</g>
-			<use href="#stage-wheel" transform="translate(173 145) skewY(-9) scale(.84 1)" />
-			<use href="#stage-wheel" transform="translate(305 117) skewY(-8) scale(.67 .87)" />
+			<path fill="#0a1f2c" d="m220 26 39-41h3l-36 43zm52-8 40-8 8 7-27 11z" />
 			<path fill="#ff5a14" stroke="#0a2531" strokeWidth="3" strokeLinejoin="round" d="M8 100 19 89l41-17 39-47q4-6 17-7l155-8q20-1 31 11l38 36 4 24 5 4-1 17-16 5q-8-25-25-22-29 5-30 50l-69 17q-3-51-37-44-31 6-32 53l-132-8-5-20 6-5Z" />
 			<path fill="#ffb235" d="m11 97 49-23 104 6-34 21zm52-23 38-47 13-6 147-8-59 15-89-3zm69 28 35-22 169-24 4 6-174 25z" />
 			<path fill="#e33812" d="m9 100 122 3 8 55-130-7zm197 28 72-16-2 22-67 16zm106-50 30-8 1 13-21 5z" />
@@ -202,7 +199,7 @@ function RallyCar() {
 			<path fill="#ffcd3c" d="m9 124 17 1v4l-17-1zm105 5 16 1v5l-16-1z" />
 			<path fill="#f7351d" d="m333 72 8-3 1 8-9 3z" />
 			{/* Project over the bumper, then paint each lens at its beam origin. */}
-			<g className="stage-night" fill="#ffdb75" opacity=".45">
+			<g className="stage-beams" fill="#ffdb75">
 				{lamps.map(({ x, y }) => (
 					<use key={x} href="#stage-beam" x={x} y={y} />
 				))}
@@ -210,6 +207,25 @@ function RallyCar() {
 			{lamps.map(({ x, y, lens }) => (
 				<use key={x} href={`#stage-${lens}`} x={x} y={y} />
 			))}
+		</g>
+	);
+}
+
+function RallyCar() {
+	return (
+		<g className="stage-car">
+			<g transform="translate(893 553) scale(1.07)">
+				<path fill="#091f2f" d="M-87 185 70 145l272-56 41 22-187 69z" />
+				<g fill="#0a1f2c">
+					<path d="M9 123 338 65l3 40-166 64-138-6-22-11Z" />
+					<ellipse cx="45" cy="141" rx="26" ry="30" />
+					<ellipse cx="160" cy="145" rx="29" ry="32" />
+					<ellipse cx="293" cy="117" rx="24" ry="28" />
+				</g>
+				<Wheel transform="translate(173 145) skewY(-9) scale(.84 1)" />
+				<Wheel transform="translate(305 117) skewY(-8) scale(.67 .87)" />
+				<CarBody />
+			</g>
 		</g>
 	);
 }

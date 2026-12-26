@@ -26,6 +26,60 @@ const toolGroups = [
 	{ title: "Monitoring", tools: ["Grafana", "Prometheus", "Loki"] },
 ];
 
+export type ProjectId = "karts" | "auction" | "bridge" | "desktops" | "keyboard" | "homepage";
+
+export type Project = {
+	id: ProjectId;
+	title: string;
+	description: string;
+	href?: string;
+	command?: string;
+};
+
+const projects = [
+	{
+		id: "karts",
+		title: "A go-kart track",
+		description:
+			"I’ve been the in-house developer at Korený-racing since 2016. I built the system that manages the track, and an app that turns attendance into wages.",
+	},
+	{
+		id: "auction",
+		title: "The Steve Jobs CV auction",
+		description:
+			"Steve Jobs’ job application went up for auction online. I led frontend development for the site that ran the auction.",
+	},
+	{
+		id: "bridge",
+		title: "Teams, but in Matrix",
+		description:
+			"A two-way bridge. Microsoft Teams chats show up in Matrix, and replies go back.",
+		href: "https://git.tomkoreny.com/tomkoreny/teams-matrix-bridge",
+	},
+	{
+		id: "desktops",
+		title: "One config, two desktops",
+		description:
+			"My NixOS machine and my Mac share one flake, so shortcuts, timers, and task lists match on both.",
+		href: "https://github.com/tomkoreny/home",
+	},
+	{
+		id: "keyboard",
+		title: "A keyboard with a game mode",
+		description:
+			"The top-right key switches my split keyboard from typing to gaming. A tiny screen shows which layout is on.",
+		href: "https://github.com/tomkoreny/qmk_userspace",
+	},
+	{
+		id: "homepage",
+		title: "This page, minus the browser",
+		description: "Ask for it from a terminal and it answers in plain text.",
+		href: "https://github.com/tomkoreny/homepage",
+		// The bare domain redirects from HTTP, so curl needs -L.
+		command: "curl -L tomkoreny.com",
+	},
+] as const satisfies readonly Project[];
+
 export const profile = {
 	canonicalUrl: "https://www.tomkoreny.com",
 	name: "Tom Korený",
@@ -95,6 +149,7 @@ export const profile = {
 			],
 		},
 	] satisfies readonly ProfileLinkGroup[],
+	projects,
 	toolGroups,
 	tools: toolGroups.flatMap(({ tools }) => tools),
 	business: {
@@ -149,6 +204,12 @@ export function renderProfileText({ ansi = false } = {}) {
 		lines.push("", section(group.title.toUpperCase()), ...renderLinks(group.links));
 	}
 
+	lines.push("", section("THINGS I’VE BUILT"));
+	for (const project of profile.projects) {
+		lines.push(`  ${project.title}`, `    ${project.description}`);
+		if ("href" in project) lines.push(`    ${project.href}`);
+	}
+
 	lines.push(
 		"",
 		section("TOOLS OF THE TRADE"),
@@ -181,6 +242,11 @@ export function getProfileDocument() {
 		},
 		primaryLinks: profile.primaryLinks,
 		onTheWire: profile.linkGroups,
+		projects: profile.projects.map((project) => ({
+			title: project.title,
+			description: project.description,
+			...("href" in project ? { href: project.href } : {}),
+		})),
 		tools: profile.tools,
 		business: profile.business,
 		formats: profile.formats,

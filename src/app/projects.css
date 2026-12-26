@@ -1,0 +1,107 @@
+.projects {
+  --post: #072e35;
+  overflow-x: clip;
+  padding: clamp(3rem, 5vw, 5rem) 7vw 0;
+}
+
+.dark .projects {
+  --post: #42637a;
+}
+
+.projects ul {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.75rem;
+}
+
+.projects li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1.25rem;
+}
+
+.projects li > svg {
+  display: block;
+  width: 100%;
+}
+
+.projects h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.projects a {
+  text-decoration: underline 0.09em var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.projects a:hover {
+  color: var(--accent);
+}
+
+.projects p {
+  max-width: 36ch;
+  margin-top: 0.4rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.projects code {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.3rem 0.6rem;
+  background: var(--type);
+  color: var(--page);
+  font-size: 0.9375rem;
+}
+
+/* With room for a row, the signs stand along the edge of a road. */
+@media (min-width: 52rem) {
+  .projects ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3.5rem 0;
+  }
+
+  .projects li {
+    position: relative;
+    grid-template-columns: 1fr;
+    gap: 0;
+    align-content: start;
+    padding-right: 2.5rem;
+  }
+
+  .projects li > svg {
+    width: clamp(10rem, 14vw, 14rem);
+  }
+
+  .projects li::before {
+    content: "";
+    order: 1;
+    height: 1.75rem;
+    margin: 0 -2.5rem 1.35rem 0;
+    border-top: 0.35rem solid var(--verge);
+    background: linear-gradient(var(--paint), var(--paint)) 0 0.25rem / 100% 0.15rem no-repeat var(--road);
+  }
+
+  .projects li > div {
+    order: 2;
+  }
+
+  /* Run the road off both sides of the page. */
+  .projects li:nth-child(3n + 1)::before {
+    margin-left: -7vw;
+  }
+
+  .projects li:nth-child(3n)::before {
+    margin-right: calc(-7vw - 2.5rem);
+  }
+}
+
+@media (max-width: 46rem) {
+  .projects {
+    padding-inline: 6vw;
+  }
+}

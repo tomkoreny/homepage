@@ -1,30 +1,29 @@
+/* Registered as colours so the whole scene can fade between day and night. */
+@property --page { syntax: "<color>"; inherits: true; initial-value: #f7f5e4; }
+@property --type { syntax: "<color>"; inherits: true; initial-value: #073f40; }
+@property --sky { syntax: "<color>"; inherits: true; initial-value: #cbede2; }
+@property --overprint { syntax: "<color>"; inherits: true; initial-value: #fa692e; }
+@property --cloud { syntax: "<color>"; inherits: true; initial-value: #fff9da; }
+@property --peak { syntax: "<color>"; inherits: true; initial-value: #79bfb3; }
+@property --rock { syntax: "<color>"; inherits: true; initial-value: #419a92; }
+@property --snow { syntax: "<color>"; inherits: true; initial-value: #fff6cf; }
+@property --ridge { syntax: "<color>"; inherits: true; initial-value: #238276; }
+@property --meadow { syntax: "<color>"; inherits: true; initial-value: #97ca89; }
+@property --grass { syntax: "<color>"; inherits: true; initial-value: #4eaa7a; }
+@property --spruce { syntax: "<color>"; inherits: true; initial-value: #096459; }
+@property --pine { syntax: "<color>"; inherits: true; initial-value: #053f40; }
+@property --shade { syntax: "<color>"; inherits: true; initial-value: #072e35; }
+@property --road { syntax: "<color>"; inherits: true; initial-value: #385365; }
+@property --rubber { syntax: "<color>"; inherits: true; initial-value: #2a4356; }
+@property --verge { syntax: "<color>"; inherits: true; initial-value: #f5ce85; }
+@property --paint { syntax: "<color>"; inherits: true; initial-value: #fff4d2; }
+@property --lamp { syntax: "<color>"; inherits: true; initial-value: #fff2bd; }
+
 .stage {
   --accent: #096459;
-  background: #f7f5e4;
-  color: #073f40;
-}
-
-.dark .stage {
-  --accent: #ff9a61;
-  background: #061827;
-  color: #fff4d3;
-}
-
-.stage .study-directory h2 {
-  font: 400 clamp(1.7rem, 3vw, 2.8rem)/1 var(--font-heading), sans-serif;
-  transform: skewX(-10deg);
-}
-
-@media (min-width: 64rem) {
-  .stage .study-directory {
-    grid-template-columns: 1fr 1.1fr;
-    column-gap: min(4vw, 4rem);
-  }
-}
-
-.stage-poster {
-  --sky: #cbede2;
+  --page: #f7f5e4;
   --type: #073f40;
+  --sky: #cbede2;
   --overprint: #fa692e;
   --cloud: #fff9da;
   --peak: #79bfb3;
@@ -41,18 +40,15 @@
   --verge: #f5ce85;
   --paint: #fff4d2;
   --lamp: #fff2bd;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 55vw;
-  padding: 6.5vw 0 20.5vw 7vw;
-  background: var(--sky);
+  background: var(--page);
   color: var(--type);
 }
 
-.dark .stage-poster {
-  --sky: #102b41;
+.dark .stage {
+  --accent: #ff9a61;
+  --page: #061827;
   --type: #fff4d3;
+  --sky: #102b41;
   --overprint: #e26035;
   --cloud: #28435c;
   --peak: #42637a;
@@ -71,6 +67,55 @@
   --lamp: #ffffec;
 }
 
+.stage h2 {
+  margin-bottom: 1.15rem;
+  font: 400 clamp(1.7rem, 3vw, 2.8rem)/1 var(--font-heading), sans-serif;
+  letter-spacing: -0.035em;
+  transform: skewX(-10deg);
+}
+
+/* Start everything below the poster on the same left edge as the name. */
+.stage :is(.study-directory, .study-footer) {
+  width: auto;
+  margin-inline: 7vw;
+}
+
+.stage .theme-toggle {
+  border: 0;
+  background: var(--type);
+  color: var(--sky);
+  transform: skewX(-10deg);
+}
+
+.stage .theme-icon {
+  transform: skewX(10deg);
+}
+
+.stage .theme-toggle:hover {
+  background: #ff803e;
+  color: #072e35;
+}
+
+.stage .theme-toggle:focus-visible {
+  outline-color: var(--type);
+}
+
+@media (min-width: 64rem) {
+  .stage .study-directory {
+    grid-template-columns: 1fr 1.1fr;
+    column-gap: min(4vw, 4rem);
+  }
+}
+
+.stage-poster {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 55vw;
+  padding: 6.5vw 0 20.5vw 7vw;
+  background: var(--sky);
+}
+
 .stage-poster .stage-art {
   position: absolute;
   z-index: -1;
@@ -80,13 +125,107 @@
   pointer-events: none;
 }
 
-.stage-poster .stage-night,
-.dark .stage-poster .stage-day {
-  display: none;
+/* The sun and the moon take turns behind the mountains. */
+.stage-moon,
+.dark .stage-sun {
+  transform: translateY(300px);
 }
 
-.dark .stage-poster .stage-night {
-  display: inline;
+.dark .stage-moon {
+  transform: none;
+}
+
+.stage-stars,
+.stage-beams,
+.dark .stage-birds {
+  opacity: 0;
+}
+
+.dark .stage-stars {
+  opacity: 1;
+}
+
+.dark .stage-beams {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage {
+    --fade: 1.3s ease-in-out;
+    --set: transform 0.8s cubic-bezier(0.5, 0, 0.9, 0.6);
+    --rise: transform 1s 0.45s cubic-bezier(0.15, 0.7, 0.3, 1);
+    /* Text switches while the sky is mid-tone, so it never fades into it. */
+    transition: --type 0.12s linear 0.55s, --page var(--fade), --sky var(--fade),
+      --overprint var(--fade), --cloud var(--fade), --peak var(--fade), --rock var(--fade),
+      --snow var(--fade), --ridge var(--fade), --meadow var(--fade), --grass var(--fade),
+      --spruce var(--fade), --pine var(--fade), --shade var(--fade), --road var(--fade),
+      --rubber var(--fade), --verge var(--fade), --paint var(--fade), --lamp var(--fade);
+  }
+
+  .stage-sun,
+  .dark .stage-moon {
+    transition: var(--rise);
+  }
+
+  .stage-moon,
+  .dark .stage-sun {
+    transition: var(--set);
+  }
+
+  .stage-birds,
+  .stage-stars {
+    transition: opacity 0.6s;
+  }
+
+  .stage-birds,
+  .dark .stage-stars {
+    transition-delay: 0.7s;
+  }
+
+  .dark .stage-birds {
+    transition-delay: 0s;
+  }
+
+  /* The lamps stutter once before they hold. */
+  .dark .stage-beams {
+    transition: opacity 0.5s 0.9s linear(0, 1 12%, 0.1 22%, 0.1 38%, 1 46%, 0.5 60%, 1 72%, 1);
+  }
+
+  .stage-car {
+    transform-origin: 1085px 720px;
+    animation: stage-arrive 1.7s cubic-bezier(0.12, 0.7, 0.25, 1);
+  }
+
+  .stage-spokes {
+    animation: stage-spin 1.7s cubic-bezier(0.12, 0.7, 0.25, 1);
+  }
+
+  .stage-body {
+    transform-origin: 305px 117px;
+    animation: stage-brake 0.7s 1.05s ease-in-out;
+  }
+}
+
+/* Out from behind the trees on the right, then hard on the brakes. */
+@keyframes stage-arrive {
+  from {
+    transform: translate(560px, -62px) rotate(-5deg) scale(0.6);
+  }
+}
+
+@keyframes stage-spin {
+  from {
+    transform: rotate(1440deg);
+  }
+}
+
+@keyframes stage-brake {
+  40% {
+    transform: rotate(-1.4deg) translateY(2px);
+  }
+  75% {
+    transform: rotate(0.5deg);
+  }
 }
 
 .stage-poster h1 {
@@ -169,6 +308,10 @@
 
 /* Keep the sign and the car in frame as the poster switches to portrait. */
 @media (max-width: 46rem) {
+  .stage :is(.study-directory, .study-footer) {
+    margin-inline: 6vw;
+  }
+
   .stage-poster {
     padding: 4.75rem 6vw 79vw;
   }

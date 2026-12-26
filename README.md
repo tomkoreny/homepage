@@ -35,7 +35,7 @@ GitHub Actions runs the complete validation suite for pushes and pull requests.
 ## Architecture
 
 - `src/app/page.tsx` — prerendered homepage content, refreshed once a day
-- `src/profile.ts` — shared identity, links, business details, and text/JSON renderers
+- `src/profile.ts` — shared identity, links, projects, business details, and text/JSON renderers
 - `src/app/about.txt` and `about.json` — explicit machine-readable profile routes
 - `src/proxy.ts` — root content negotiation for browsers and terminal HTTP clients
 - `src/app/tk-mark.json` — canonical TK vector geometry shared by the site and brand kit
