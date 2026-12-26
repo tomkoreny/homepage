@@ -154,8 +154,8 @@
     --fade: 1.3s ease-in-out;
     --set: transform 0.8s cubic-bezier(0.5, 0, 0.9, 0.6);
     --rise: transform 1s 0.45s cubic-bezier(0.15, 0.7, 0.3, 1);
-    /* Text switches while the sky is mid-tone, so it never fades into it. */
-    transition: --type 0.12s linear 0.55s, --page var(--fade), --sky var(--fade),
+    /* Text swaps at once while the sky is mid-tone. A fade would match the sky on the way. */
+    transition: --type 0s 0.65s, --page var(--fade), --sky var(--fade),
       --overprint var(--fade), --cloud var(--fade), --peak var(--fade), --rock var(--fade),
       --snow var(--fade), --ridge var(--fade), --meadow var(--fade), --grass var(--fade),
       --spruce var(--fade), --pine var(--fade), --shade var(--fade), --road var(--fade),
